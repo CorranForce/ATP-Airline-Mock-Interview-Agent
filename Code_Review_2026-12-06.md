@@ -19,7 +19,7 @@ Prior audit: `fix.md` on branch `cursor/add-fix-md-cbb3`, pull request 1, commit
 
 Checked and clear:
 
-- Secrets. The only blob is `README.md` at 34 bytes. A pattern scan found no keys, tokens, passwords, or env files. There is nothing to rotate.
+- Secrets. The only blob is `README.md` at 34 bytes. A pattern scan found no keys, tokens, passwords, or env files. Also flagged by White-Hat. There is nothing to rotate.
 - Auth, injection, XSS, CORS, and row level security. Those areas have no application code.
 - Dependencies. `package.json`, `requirements.txt`, `go.mod`, and `Cargo.toml` are absent. No package-manager audit was run. No versions are pinned.
 - Tests. No test files exist.
@@ -28,11 +28,11 @@ Checked and clear:
 
 ## Findings
 
-Critical and High have zero findings. Rows below run from Medium to Low.
+Critical and High have zero findings. Also flagged by White-Hat. Rows below run from Medium to Low.
 
 | Severity | Location | Issue | Fix |
 | --- | --- | --- | --- |
-| Medium | README.md:1 | The public name reads like a product. The only content is the title ATP-Airline-Mock-Interview-Agent. Readers can mistake the empty tree for a working interview agent. | Add the real project, or archive the repository and state that status in the README. |
+| Medium | README.md:1 | The public name reads like a product. The only content is the title ATP-Airline-Mock-Interview-Agent. Readers can mistake the empty tree for a working interview agent. Also flagged by White-Hat. | Add the real project, or archive the repository and state that status in the README. |
 | Low | README.md:1 | The README does not state purpose, status, or license. GitHub reports no license. | Add a short status paragraph. Add a LICENSE file while the repo stays public. |
 | Low | .gitignore:1 (file absent) | Ignore rules are missing. A later commit can publish `.env` files, dependency folders, or build output. | Add a `.gitignore` before the first source commit. Cover `.env` and common build directories. |
 | Low | .github/workflows (absent) | No workflow runs on push or on pull request. The repo has no test or audit gate. | Add a workflow with the first source files. Run lint, tests, and a dependency audit there. |
@@ -48,4 +48,8 @@ Critical and High have zero findings. Rows below run from Medium to Low.
 
 ## White-Hat Security
 
-Pending White-Hat Security pass.
+Source: White-Hat Security pass, Dec 6, 2026 (read-only).
+
+Public. One commit and a one-line README. gitleaks found nothing.
+
+No security findings in this pass.
